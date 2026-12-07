@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mestre · Inimigos · DB RPG v5</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <div class="row">
+    <h1 style="margin:0">Painel do Mestre</h1>
+    <span class="spacer"></span>
+    <button id="btnRound" class="primary">Nova rodada (todos)</button>
+    <button id="btnRestore">Restaurar todos</button>
+    <button id="btnExport">Exportar JSON</button>
+    <button id="btnClear" class="danger">Remover todos</button>
+  </div>
+  <p class="sub">Importe os inimigos em JSON e aplique o dano dos jogadores.</p>
+
+  <div class="grid g3">
+    <section class="panel tight">
+      <h2>Importar inimigos</h2>
+      <div class="row">
+        <label class="btn primary" style="cursor:pointer">Abrir arquivo(s) JSON<input id="fileImport" type="file" accept=".json,application/json" multiple hidden></label>
+        <button id="btnTemplate" class="sm">Baixar modelo</button>
+      </div>
+      <textarea id="pasteJson" placeholder='Ou cole o JSON aqui: { "nome": "Soldado", "pv": 240, "for": 40, "res": 40, "ki": 40 }' style="margin-top:8px;min-height:70px"></textarea>
+      <div class="row" style="margin-top:6px"><button id="btnPaste" class="sm">Importar texto colado</button>
+        <button id="btnFromSheets" class="sm">Importar fichas deste navegador</button></div>
+      <details class="small" style="margin-top:8px"><summary class="muted" style="cursor:pointer">Formato do JSON</summary>
+        <div class="muted" style="margin-top:6px">Um inimigo ou uma lista. Campos: <code>nome</code>; atributos <code>pv for res ki</code>
+          (ou só <code>pb</code> / <code>bp</code> para um NPC pronto); opcionais <code>dano defesa pvMax marcas</code> para forçar valores;
+          <code>capanga: true</code>; <code>formas</code> (ids como <code>"ssj1"</code>, <code>{"id":"final","estagio":"Controlada"}</code>
+          ou personalizada <code>{"nome":"Forma X","dano":3,"defesa":3,"corpo":3,"bp":60}</code>); <code>kaioken</code> (1–4 ou "x4");
+          <code>tecnicas</code> (<code>{"nome":"Kamehameha","categoria":"poderosa","formato":"feixe","propriedades":[]}</code> ou <code>{"nome":"X","dano":120,"ki":6}</code>).
+          A ficha exportada da página Ficha também funciona.<br>
+          Ids de forma: oozaru, falso, ssj1, ssj_g2, ssj_g3, ssj2, ssj3, f2, f3, final, fullpower, f5, metal, slot1–slot4.</div>
+      </details>
+    </section>
+
+    <section class="panel tight">
+      <h2>NPC rápido</h2>
+      <div class="grid g2">
+        <label class="f"><span>Nome</span><input id="qNome" value="Soldado"></label>
+        <label class="f"><span>Quantidade</span><input id="qQtd" type="number" min="1" value="1"></label>
+        <label class="f"><span>BP</span><input id="qBP" type="number" min="1" value="3375"></label>
+        <label class="f"><span>ou PB (se não tiver BP)</span><input id="qPB" type="number" min="1" step="0.1" placeholder="opcional"></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label class="chk small"><input type="checkbox" id="qCap"> Capanga</label>
+        <span class="spacer"></span>
+        <button id="btnQuick" class="primary sm">Criar</button>
+      </div>
+      <p class="tiny muted" id="qPrev" style="margin-bottom:0"></p>
+    </section>
+
+    <section class="panel tight">
+      <h2>Mesa</h2>
+      <label class="f"><span>Jogadores ativos na luta (adversários dos NPCs)</span>
+        <input id="cfgJog" type="number" min="1" value="1"></label>
+      <p class="tiny muted">Fôlego dos NPCs = 16 + 6 por jogador além do primeiro − 2 por Fadiga. Capangas não têm Fôlego: 1 ataque de d8 por turno, não reagem e caem com qualquer dano.</p>
+      <h3 style="margin-top:6px">Ataques dos jogadores</h3>
+      <div class="row">
+        <input id="atkNome" placeholder="Nome (ex.: Goku · Kamehameha)" style="flex:1;min-width:120px">
+        <input id="atkDano" type="number" placeholder="Dano" class="w80">
+      </div>
+      <div class="row" style="margin-top:6px">
+        <label class="chk small"><input type="checkbox" id="atkPerf"> Perfurante</label>
+        <label class="chk small"><input type="checkbox" id="atkDisco"> Disco</label>
+        <input id="atkPBC" type="number" placeholder="PB comb." class="w80" title="PB de combate do atacante (para o abismo de poder)">
+        <button id="btnAtk" class="sm">Adicionar</button>
+      </div>
+      <div id="atkList" class="small" style="margin-top:6px;max-height:120px;overflow:auto"></div>
+    </section>
+  </div>
+
+  <div id="enemies" class="enemies"></div>
+  <p id="empty" class="muted" style="text-align:center;padding:30px">Nenhum inimigo ainda. Importe um JSON ou crie um NPC rápido.</p>
+</main>
+<footer>Regras dos Capítulos 5 e 9 do Livro de Regras v5.0</footer>
+<script src="js/common.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/mestre.js"></script>
+</body>
+</html>

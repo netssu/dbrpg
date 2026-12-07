@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fôlego · DB RPG v5</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main style="max-width:720px">
+  <div class="row"><h1 style="margin:0">Fôlego</h1><span class="spacer"></span>
+    <button id="btnUndo" class="sm">↶ Desfazer</button>
+    <button id="btnReset" class="sm danger">Resetar</button></div>
+  <p class="sub">Toque no dado para pagar. No início do seu turno, aperte "Novo turno".</p>
+
+  <section class="panel" style="text-align:center">
+    <div id="big" class="big-stamina">16</div>
+    <div class="muted" id="maxLine" style="margin-top:-6px">de 16</div>
+    <div class="bar fo" style="margin:12px 0"><div id="barFill" style="width:100%"></div></div>
+    <div class="row" style="justify-content:center;gap:18px">
+      <div class="stat" style="min-width:120px"><div class="k">Guarda</div><div class="v" id="guarda">0</div><div class="tiny muted">só para reações</div></div>
+      <div class="stat" style="min-width:120px"><div class="k">Pode reagir com</div><div class="v" id="reagir">d12</div><div class="tiny muted">Fôlego + Guarda</div></div>
+    </div>
+    <h3>Desgaste (próxima ação ou reação)</h3>
+    <div class="desgaste" id="desg"></div>
+  </section>
+
+  <section class="panel">
+    <div class="row" style="margin-bottom:10px">
+      <b>Pagar dado</b><span class="spacer"></span>
+      <label class="chk small"><input type="checkbox" id="modoReacao"> É reação (usa a Guarda primeiro)</label>
+      <label class="chk small"><input type="checkbox" id="contaAcao" checked> Conta no Desgaste</label>
+    </div>
+    <div class="stamina-dice" id="dice"></div>
+    <div class="row" style="margin-top:12px;justify-content:center">
+      <button data-v="-1">−1</button>
+      <button data-v="-2" title="Movimento extra, desengajar, Kaioken…">−2</button>
+      <button data-v="-4">−4</button>
+      <button data-v="-6" title="Reunir Ki (Controle Básico)">−6</button>
+      <button data-v="1">+1</button>
+      <input type="number" id="custom" class="w80" placeholder="outro">
+      <button id="btnCustom">Gastar</button>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button id="btnTurn" class="primary" style="flex:1;justify-content:center;padding:14px">Novo turno</button>
+    </div>
+    <p class="small muted" style="margin-bottom:0">Novo turno: até 6 do Fôlego que sobrou vira Guarda, o Fôlego volta ao máximo e o Desgaste volta a 0.</p>
+  </section>
+
+  <section class="panel">
+    <details>
+      <summary style="cursor:pointer;font-weight:700">Fôlego máximo</summary>
+      <div class="grid g2" style="margin-top:10px">
+        <label class="f"><span>Adversários ativos (personagens)</span><input type="number" min="0" id="advs"></label>
+        <label class="f"><span>Capangas ativos</span><input type="number" min="0" id="caps"></label>
+        <label class="f"><span>Fadiga (0–3)</span><input type="number" min="0" max="3" id="fad"></label>
+        <label class="f"><span>Roupa de peso</span><select id="roupa"><option value="0">Nenhuma</option><option value="2">Leve (−2)</option><option value="4">Pesada (−4)</option></select></label>
+        <label class="f"><span>Outros ajustes (ex.: SSJ Grau 3 = −2)</span><input type="number" id="ajuste"></label>
+      </div>
+      <p class="small muted">16 + 6 por adversário além do primeiro + 10 por capanga − 2 por nível de Fadiga − roupa de peso.
+        Limite de ataque por turno: <b id="limite">10</b>.</p>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2>Histórico do turno</h2>
+    <div id="hist" class="small muted"></div>
+  </section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/estamina.js"></script>
+</body>
+</html>

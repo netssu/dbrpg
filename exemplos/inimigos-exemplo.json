@@ -1,0 +1,35 @@
+[
+  {
+    "nome": "Soldado de Elite",
+    "pv": 240, "for": 40, "res": 40, "ki": 40,
+    "tecnicas": ["Golpe Certeiro"]
+  },
+  {
+    "nome": "Saibaman",
+    "bp": 1200,
+    "capanga": true,
+    "quantidade": 4
+  },
+  {
+    "nome": "Chefe do Arco",
+    "pb": 30,
+    "raca": "arcosiano",
+    "formas": [
+      { "id": "final", "estagio": "Controlada" },
+      { "nome": "Forma Secreta", "dano": 4, "defesa": 5, "corpo": 5, "bp": 100, "ativar": 5, "manter": 3 }
+    ],
+    "tecnicas": [
+      { "nome": "Golpe Certeiro", "categoria": "comum", "formato": "golpe", "propriedades": ["preciso"] },
+      { "nome": "Golpe Penetrante", "categoria": "comum", "formato": "golpe", "propriedades": ["perfurante"] },
+      { "nome": "Onda Esmagadora", "categoria": "poderosa", "formato": "feixe", "propriedades": [] },
+      { "nome": "Explosão Devastadora", "categoria": "poderosa", "formato": "explosao", "propriedades": [] }
+    ]
+  },
+  {
+    "nome": "Guerreiro Saiyajin",
+    "pv": 300, "for": 60, "res": 50, "ki": 40,
+    "formas": [{ "id": "ssj1", "estagio": "Masterizada" }],
+    "kaioken": "x2",
+    "tecnicas": [{ "nome": "Kamehameha", "categoria": "poderosa", "formato": "feixe" }]
+  }
+]

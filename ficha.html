@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha · DB RPG v5</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app" class="ficha">
+  <div class="row noprint" style="margin-bottom:8px">
+    <h1 style="margin:0">Ficha</h1>
+    <span class="muted small hide-sm">para passar à ficha de papel</span>
+    <span class="spacer"></span>
+    <button id="btnCopy" class="sm">Copiar</button>
+    <button id="btnPrint" class="sm primary">Imprimir</button>
+  </div>
+
+  <!-- ENTRADA -->
+  <section class="panel tight compact noprint" id="secIn"></section>
+
+
+  <!-- SAÍDA: o que vai para a ficha de papel -->
+  <section class="panel tight" id="secSheet"><div id="nowPick" class="noprint"></div><div id="sheetVals"></div></section>
+  <div class="grid g2 pair">
+    <section class="panel tight" id="secForms"></section>
+    <section class="panel tight" id="secTec"></section>
+  </div>
+</main>
+<script src="js/common.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/ficha.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DB RPG v5 · Ferramentas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main style="max-width:860px">
+  <h1>Ferramentas da mesa</h1>
+  <p class="sub">Contas do Livro de Regras v5.0. Tudo fica salvo neste navegador.</p>
+
+  <nav class="toollist">
+    <a href="ficha.html"><b>Ficha</b><span>Raça, atributos e TP. Dá BP, PB, Dano, Defesa, marcas e custos de Ki para passar à ficha de papel.</span></a>
+    <a href="majin.html"><b>Majin</b><span>Absorção temporária ou slot permanente: quanto o BP sobe, quanto custa, o que ganha.</span></a>
+    <a href="calculadora.html"><b>Calculadora</b><span>PB e BP, dano por acerto, vantagem de poder, técnicas, formas, encontros, TP e testes.</span></a>
+    <a href="mestre.html"><b>Mestre</b><span>Inimigos em JSON, PV, Ki e Fôlego, e o dano dos jogadores aplicado na hora.</span></a>
+    <a href="estamina.html"><b>Fôlego</b><span>Só a estamina do turno, com Guarda, Desgaste e reset.</span></a>
+  </nav>
+
+  <h2>Fórmulas</h2>
+  <div class="grid g2 formulas">
+    <div>
+      <b>PB</b> = (PV ÷ 6 + FOR + RES + KI) ÷ 8<br>
+      <b>BP</b> = PB³<br>
+      <b>Dano</b> = (FOR + KI) ÷ 2 + PB<br>
+      <b>Defesa</b> = RES ÷ 2 · <b>Piso</b> = Dano ÷ 3<br>
+      <b>Marcas de Ki</b> = PB × 1,2 · <b>Reunir Ki</b> = KI ÷ 20<br>
+      <b>Couraça</b>: +3 PV por ponto de RES acima de 2 × PB, até PB ÷ 2 pontos
+    </div>
+    <div>
+      <b>Dano por acerto</b> = Dano − Defesa, no mínimo o piso; se passou por pouco, 8 × o que passou<br>
+      <b>Acertos</b> = margem ÷ 3, para cima; sem reação a defesa conta como 1<br>
+      <b>Fôlego</b> = 16 + 6 por adversário extra (+10 por capanga)<br>
+      <b>Melhoria</b> = +6 PV ou +1 FOR/RES/KI; a cada 8, o PB sobe 1
+    </div>
+  </div>
+</main>
+<footer>Ferramenta de fã para o Livro de Regras v5.0.</footer>
+<script src="js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora · DB RPG v5</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <h1>Calculadora</h1>
+  <p class="sub">Contas avulsas do livro. Absorção Majin fica na <a href="majin.html">página Majin</a>.</p>
+
+  <div class="grid g2">
+    <!-- PB e BP -->
+    <section class="panel">
+      <h2>PB e BP pelos atributos</h2>
+      <div class="grid g4">
+        <label class="f"><span>PV comprados</span><input type="number" id="a_pv" value="240"></label>
+        <label class="f"><span>FOR</span><input type="number" id="a_for" value="40"></label>
+        <label class="f"><span>RES</span><input type="number" id="a_res" value="40"></label>
+        <label class="f"><span>KI</span><input type="number" id="a_ki" value="40"></label>
+      </div>
+      <div id="o_attr" style="margin-top:10px"></div>
+      <h3>Conversão</h3>
+      <div class="grid g2">
+        <label class="f"><span>PB → BP</span><input type="number" step="0.1" id="c_pb" value="20"></label>
+        <label class="f"><span>BP → PB</span><input type="number" id="c_bp" value="125000"></label>
+      </div>
+      <div id="o_conv" class="small" style="margin-top:8px"></div>
+    </section>
+
+    <!-- Dano -->
+    <section class="panel">
+      <h2>Dano por acerto</h2>
+      <div class="grid g3">
+        <label class="f"><span>Dano do ataque</span><input type="number" id="d_dano" value="60"></label>
+        <label class="f"><span>Defesa do alvo</span><input type="number" id="d_def" value="20"></label>
+        <label class="f"><span>Acertos</span><input type="number" id="d_ac" value="1" min="0"></label>
+        <label class="f"><span>Dado do ataque (opc.)</span><input type="number" id="d_ra" placeholder="resultado"></label>
+        <label class="f"><span>Dado da defesa</span><input type="number" id="d_rd" placeholder="vazio = sem reação (1)"></label>
+        <label class="f"><span>Esquiva?</span><select id="d_esq"><option value="0">Bloqueio</option><option value="1">Esquiva (tudo ou nada)</option></select></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label class="chk small"><input type="checkbox" id="d_perf"> Perfurante</label>
+        <label class="chk small"><input type="checkbox" id="d_disco"> Disco</label>
+        <label class="small muted">PB comb. atacante <input type="number" id="d_pa" class="w80"></label>
+        <label class="small muted">PB comb. alvo <input type="number" id="d_pd" class="w80"></label>
+      </div>
+      <div id="o_dano" style="margin-top:10px"></div>
+    </section>
+
+    <!-- Vantagem -->
+    <section class="panel">
+      <h2>Vantagem de poder e disputas</h2>
+      <div class="grid g2">
+        <label class="f"><span>PB de combate (você)</span><input type="number" step="0.1" id="v_a" value="20"></label>
+        <label class="f"><span>PB de combate (outro)</span><input type="number" step="0.1" id="v_b" value="45"></label>
+      </div>
+      <div id="o_vant" style="margin-top:10px"></div>
+      <h3>Disputa de atributo (agarrão, fuga, feixes)</h3>
+      <div class="grid g2">
+        <label class="f"><span>Seu atributo (já com a forma)</span><input type="number" id="v_x" value="80"></label>
+        <label class="f"><span>Atributo do outro</span><input type="number" id="v_y" value="35"></label>
+      </div>
+      <div id="o_disp" class="small" style="margin-top:8px"></div>
+    </section>
+
+    <!-- Técnica -->
+    <section class="panel">
+      <h2>Montar técnica</h2>
+      <div class="grid g3">
+        <label class="f"><span>Categoria</span><select id="t_cat"></select></label>
+        <label class="f"><span>Formato</span><select id="t_fmt"></select></label>
+        <label class="f"><span>Seu PB</span><input type="number" step="0.1" id="t_pb" value="15"></label>
+        <label class="f"><span>Propriedade 1</span><select id="t_p1"></select></label>
+        <label class="f"><span>Propriedade 2</span><select id="t_p2"></select></label>
+        <label class="f"><span>Seu Dano (linha)</span><input type="number" id="t_dano" value="45"></label>
+      </div>
+      <div id="o_tec" style="margin-top:10px"></div>
+      <h3>Custo de Ki pelo PB</h3>
+      <div class="grid g2">
+        <label class="f"><span>Custo escrito (PB 10)</span><input type="number" id="k_c" value="6"></label>
+        <label class="f"><span>Seu PB</span><input type="number" step="0.1" id="k_pb" value="35"></label>
+      </div>
+      <div id="o_ki" class="small" style="margin-top:8px"></div>
+    </section>
+  </div>
+
+  <!-- Formas -->
+  <section class="panel">
+    <h2>Formas e Kaioken</h2>
+    <div class="grid g6">
+      <label class="f"><span>Raça</span><select id="f_raca"><option value="saiyajin">Saiyajin</option><option value="arcosiano">Arcosiano</option><option value="majin">Majin</option></select></label>
+      <label class="f"><span>Dano base</span><input type="number" id="f_dano" value="75"></label>
+      <label class="f"><span>Defesa base</span><input type="number" id="f_def" value="25"></label>
+      <label class="f"><span>PV máximos</span><input type="number" id="f_pv" value="300"></label>
+      <label class="f"><span>PB</span><input type="number" step="0.1" id="f_pb" value="25"></label>
+      <label class="f"><span>KI</span><input type="number" id="f_ki" value="40"></label>
+    </div>
+    <div class="tablewrap" id="o_formas" style="margin-top:10px"></div>
+  </section>
+
+  <div class="grid g2">
+    <!-- Encontro -->
+    <section class="panel">
+      <h2>Montar encontro (chefe)</h2>
+      <div class="grid g3">
+        <label class="f"><span>Personagens</span><select id="e_n"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+        <label class="f"><span>BP atual de um personagem</span><input type="number" id="e_bp" value="1620000"></label>
+        <label class="f"><span>Estágio da forma</span><select id="e_st">
+          <option value="1">Sem forma (×1)</option><option value="0.35">Despertada (×0,35)</option><option value="0.45" selected>Controlada (×0,45)</option>
+          <option value="0.65">Dominada (×0,65)</option><option value="0.95">Masterizada (×0,95)</option></select></label>
+      </div>
+      <div id="o_enc" style="margin-top:10px"></div>
+    </section>
+
+    <!-- TP -->
+    <section class="panel">
+      <h2>TP ganhos</h2>
+      <div class="grid g3">
+        <label class="f"><span>Semanas de treino comum</span><input type="number" id="g_sem" value="1" min="0" step="0.5"></label>
+        <label class="f"><span>Horas avulsas</span><input type="number" id="g_h" value="0" min="0"></label>
+        <label class="f"><span>Semanas de masterização</span><input type="number" id="g_ms" value="0" min="0" step="0.5"></label>
+        <label class="f"><span>Treino especial</span><select id="g_bonus"><option value="0">Nenhum</option><option value="0.25">1 condição (+25%)</option><option value="0.5">2+ condições (+50%)</option></select></label>
+        <label class="f"><span>Combates risco baixo</span><input type="number" id="g_c1" value="0" min="0"></label>
+        <label class="f"><span>Combates relevantes</span><input type="number" id="g_c2" value="0" min="0"></label>
+        <label class="f"><span>Combates decisivos</span><input type="number" id="g_c3" value="0" min="0"></label>
+        <label class="f"><span>Zenkai: BP de quem derrubou ÷ seu BP</span><input type="number" id="g_zr" placeholder="ex.: 4" step="0.1"></label>
+        <label class="chk small" style="margin-top:20px"><input type="checkbox" id="g_zn"> PV negativos (+50%)</label>
+      </div>
+      <div id="o_tp" style="margin-top:10px"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Testes fora do combate</h2>
+    <div class="grid g4">
+      <label class="f"><span>Bônus (atributo ou perícia)</span><input type="number" id="x_b" value="13"></label>
+      <label class="f"><span>ou valor do atributo</span><input type="number" id="x_attr" placeholder="ex.: 45"></label>
+      <label class="f"><span>Níveis de vantagem do oponente (+5 na CD)</span><input type="number" id="x_v" value="0" min="0"></label>
+    </div>
+    <div class="tablewrap" id="o_test" style="margin-top:10px"></div>
+  </section>
+</main>
+<footer>Livro de Regras v5.0 · Capítulos 1, 2, 5, 6, 7, 9 e 10</footer>
+<script src="js/common.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/calc.js"></script>
+</body>
+</html>
