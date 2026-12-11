@@ -133,8 +133,10 @@ function drawFace(it, which, k, upsideDown) {
   const pl = placement(it, k);
   const c = makeCanvas(pl.fw, pl.fh);
   const x = c.getContext('2d');
-  x.fillStyle = '#fff';
+  const allBlack = which === 'back' && opt.verso === 'todo';
+  x.fillStyle = allBlack ? '#000' : '#fff';
   x.fillRect(0, 0, c.width, c.height);
+  if (allBlack) return c; // verso inteiro preto, fundo incluído
   if (upsideDown) { x.translate(c.width, c.height); x.rotate(Math.PI); }
   x.imageSmoothingQuality = 'high';
   const src = which === 'back' && opt.verso === 'preto' ? it.proc.sil : it.proc.color;
