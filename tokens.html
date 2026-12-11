@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokens · DB RPG v5</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app" style="max-width:900px">
+  <h1>Tokens de papel</h1>
+  <p class="sub">Envie as imagens. Cada uma vira um token dobrável: frente colorida e verso com o desenho em preto. Normal ocupa 1 molde (12 por folha); grande ocupa o lugar de 4.</p>
+
+  <section class="panel tight">
+    <label class="drop" id="drop">
+      <input type="file" id="files" accept="image/*" multiple hidden>
+      <b>Escolher imagens</b>
+      <span class="muted small">ou arraste para cá · PNG com fundo transparente fica melhor</span>
+    </label>
+    <div class="grid g3 keep3" style="margin-top:12px">
+      <label class="f"><span>Verso</span><select id="optVerso">
+        <option value="preto">Preto</option>
+        <option value="igual">Colorido</option>
+      </select></label>
+      <label class="f"><span>Encaixe</span><select id="optFit">
+        <option value="inteira">Inteira</option>
+        <option value="preencher">Preencher</option>
+      </select></label>
+      <label class="f"><span>Bordas vazias</span><select id="optTrim">
+        <option value="1">Cortar</option>
+        <option value="0">Manter</option>
+      </select></label>
+    </div>
+  </section>
+
+  <section class="panel tight" id="secList"></section>
+
+  <section class="panel tight">
+    <div id="status" class="small" style="margin-bottom:10px"></div>
+    <div class="row">
+      <button class="primary" id="btnPdf" disabled>Baixar PDF</button>
+      <span class="spacer"></span>
+      <button class="sm danger" id="btnClear">Limpar</button>
+    </div>
+  </section>
+
+  <div id="sheets" class="sheets"></div>
+</main>
+
+<!-- Editor de uma imagem -->
+<div class="modal hidden" id="editor" role="dialog" aria-modal="true" aria-labelledby="edName">
+  <div class="modal-box">
+    <div class="row" style="flex-wrap:nowrap">
+      <b id="edName" class="tok-name"></b><span class="spacer"></span>
+      <button class="primary sm" data-ed="close">Pronto</button>
+    </div>
+    <div class="ed-stage">
+      <figure><canvas id="edFront" class="ed-face"></canvas><figcaption class="tiny muted">Frente · arraste para mover</figcaption></figure>
+      <figure><canvas id="edBack" class="ed-face back"></canvas><figcaption class="tiny muted">Verso</figcaption></figure>
+    </div>
+    <div class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap">
+      <button class="sm" data-ed="zout" aria-label="Diminuir">−</button>
+      <input type="range" id="edZoom" min="0.2" max="6" step="0.01" style="flex:1" aria-label="Zoom">
+      <button class="sm" data-ed="zin" aria-label="Aumentar">+</button>
+    </div>
+    <div class="row" style="gap:6px;margin-top:8px">
+      <button class="sm" data-ed="left" aria-label="Esquerda">←</button>
+      <button class="sm" data-ed="up" aria-label="Cima">↑</button>
+      <button class="sm" data-ed="down" aria-label="Baixo">↓</button>
+      <button class="sm" data-ed="right" aria-label="Direita">→</button>
+      <span class="spacer"></span>
+      <button class="sm" data-ed="rot">Girar</button>
+      <button class="sm" data-ed="flip">Espelhar</button>
+      <button class="sm" data-ed="reset">Centralizar</button>
+    </div>
+    <div class="grid g2 keep2" style="margin-top:10px">
+      <label class="f"><span>Tamanho</span><select id="edSize">
+        <option value="normal">Normal (24 × 40 mm)</option>
+        <option value="grande">Grande (55 × 96 mm)</option></select></label>
+      <label class="f"><span>Cópias</span><input type="number" inputmode="numeric" min="0" max="99" id="edCopies"></label>
+    </div>
+    <label class="f hidden" id="edTolWrap" style="margin-top:10px"><span>Sensibilidade do fundo</span>
+      <input type="range" id="edTol" min="0" max="160" step="1"></label>
+    <p class="tiny muted" id="edBgInfo" style="margin:6px 0 0"></p>
+  </div>
+</div>
+
+<footer>Molde: face 24 × 40 mm (grande 55 × 96 mm), abas de 12 mm. Imprima em A4, escala 100%.</footer>
+<script src="js/common.js"></script>
+<script src="js/tokens.js"></script>
+</body>
+</html>

@@ -10,6 +10,7 @@ Site estático (HTML + CSS + JavaScript puro, sem build) com toda a matemática 
 | `calculadora.html` | PB/BP, dano por acerto, vantagem de poder, técnicas, formas, encontros, TP e testes |
 | `mestre.html` | Inimigos importados em JSON, PV/Ki/Fôlego e dano calculado na hora |
 | `estamina.html` | Helper de Fôlego do jogador, com botão de reset |
+| `tokens.html` | Tokens de papel: várias imagens → PDF A4 com 12 moldes por folha (frente colorida, verso em silhueta preta) |
 
 Tudo fica salvo no `localStorage` do navegador. As fichas podem ser exportadas e importadas em JSON.
 As regras e tabelas ficam em `js/rules.js`.

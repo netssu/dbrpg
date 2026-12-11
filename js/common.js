@@ -31,6 +31,7 @@ const NAV_ITEMS = [
   ['calculadora.html', 'Calculadora'],
   ['mestre.html', 'Mestre'],
   ['estamina.html', 'Fôlego'],
+  ['tokens.html', 'Tokens'],
 ];
 
 function renderNav() {
